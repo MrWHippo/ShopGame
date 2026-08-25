@@ -3,7 +3,9 @@ using UnityEngine.AI;
 
 public class CustomerAI : MonoBehaviour
 {
+    private ShopManager shopManager;
     private NavMeshAgent agent;
+    public ShoppingList shoppingList;
     public int currentWalkPointIndex = 0;
 
     public Transform[] walkPoints;
@@ -12,7 +14,23 @@ public class CustomerAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
+        GenerateWalkPoints();
+
         GoToNextPoint();
+    }
+
+    private void GenerateWalkPoints()
+    {
+
+        walkPoints = new Transform[shoppingList.items.Count];
+
+        for (int i = 0; i < shoppingList.items.Count; i++)
+        {
+            Item item = shoppingList.items[i];
+            Shelf shelf = shopManager.GetShelfFor(item.itemName);
+            walkPoints[i] = shelf.viewpoint;
+        }
+
     }
 
     private void Update()
@@ -29,6 +47,15 @@ public class CustomerAI : MonoBehaviour
             return;
 
         agent.SetDestination(walkPoints[currentWalkPointIndex].position);
-        currentWalkPointIndex = (currentWalkPointIndex + 1) % walkPoints.Length;
+
+        if (currentWalkPointIndex == walkPoints.Length - 1)
+        {
+            Debug.Log("Customer has completed their shopping list.");
+            // Here you can add logic to handle what happens when the customer finishes their shopping.
+        }
+        else
+        {
+            currentWalkPointIndex++;
+        }
     }
 }
