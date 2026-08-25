@@ -8,11 +8,12 @@ public class Shelf : MonoBehaviour
 
     public Dictionary<Item, int> itemsOnShelf = new Dictionary<Item, int>();
 
-    public void Start()
+    public void Awake()
     {
         ShopManager shopManager = FindObjectOfType<ShopManager>();
         if (shopManager != null)
         {
+            shelfID = shopManager.GetNextAvailableShelfId(); // change later to do smth about an invalid id
             shopManager.AddShelf(this);
         }
         else

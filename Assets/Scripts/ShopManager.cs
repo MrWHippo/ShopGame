@@ -22,6 +22,20 @@ public class ShopManager : MonoBehaviour
         shelves[shelf.GetShelfId()] = shelf;
     }
 
+    public int GetNextAvailableShelfId()
+    {
+        for (int i = 0; i < shelves.Length; i++)
+        {
+            if (shelves[i] == null)
+            {
+                return i;
+            }
+        }
+
+        Debug.LogError("Max Number of Shelves reached.");
+        return -1;
+    }
+
     public void UpdateStock(string itemName, int shelfId)
     {
         if (!stock.ContainsKey(itemName))

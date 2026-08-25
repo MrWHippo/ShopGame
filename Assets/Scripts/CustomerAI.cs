@@ -21,14 +21,19 @@ public class CustomerAI : MonoBehaviour
 
     private void GenerateWalkPoints()
     {
-
-        walkPoints = new Transform[shoppingList.items.Count];
-
-        for (int i = 0; i < shoppingList.items.Count; i++)
+        if (shoppingList != null)
         {
-            Item item = shoppingList.items[i];
-            Shelf shelf = shopManager.GetShelfFor(item.itemName);
-            walkPoints[i] = shelf.viewpoint;
+            walkPoints = new Transform[shoppingList.items.Count];
+
+            for (int i = 0; i < shoppingList.items.Count; i++)
+            {
+                Item item = shoppingList.items[i];
+                Shelf shelf = shopManager.GetShelfFor(item.itemName);
+                walkPoints[i] = shelf.viewpoint;
+            }
+        } else
+        {
+            Debug.LogError("Customer has no shopping list.");
         }
 
     }
