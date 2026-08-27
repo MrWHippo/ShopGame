@@ -1,14 +1,11 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Shelf : MonoBehaviour
+public class Shelf : Placeable
 {
-    public int shelfID;
-    public Transform viewpoint;
+    [SerializeField] private ShopManager shopManager;
 
-    public ShopManager shopManager;
-
-    public Dictionary<Item, int> itemsOnShelf = new Dictionary<Item, int>();
+    [SerializeField] private Dictionary<Item, int> itemsOnShelf = new Dictionary<Item, int>();
 
     public void Awake()
     {
@@ -16,7 +13,7 @@ public class Shelf : MonoBehaviour
 
         if (shopManager != null)
         {
-            shelfID = shopManager.GetNextAvailableShelfId(); // change later to do smth about an invalid id
+            id = shopManager.GetNextAvailableShelfId(); // change later to do smth about an invalid id
             shopManager.AddShelf(this);
 
             // temp
@@ -28,11 +25,6 @@ public class Shelf : MonoBehaviour
         }
     }
 
-    public int GetShelfId()
-    {
-        return shelfID;
-    }
-
     public void addItem(Item item, int quantity)
     {
         if (itemsOnShelf.ContainsKey(item))
@@ -42,7 +34,7 @@ public class Shelf : MonoBehaviour
         else
         {
             itemsOnShelf[item] = quantity;
-            shopManager.UpdateStock(item.itemName, shelfID);
+            shopManager.UpdateStock(item.itemName, id);
         }
     }
 }

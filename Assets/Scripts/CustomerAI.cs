@@ -51,14 +51,14 @@ public class CustomerAI : MonoBehaviour
                 {
                     Shelf shelf = shopManager.GetShelfFor(item.GetName());
 
-                    Debug.Log("Walk point for " + item.GetName() + ": " + shelf.viewpoint.position);
+                    Debug.Log("Walk point for " + item.GetName() + ": " + shelf.GetViewpoint().position);
 
                     if (shelf == null)
                     {
                         Debug.LogError("No shelf found for item: " + item.itemName);
                     } else
                     {
-                        walkPoints[i] = shelf.viewpoint;
+                        walkPoints[i] = shelf.GetViewpoint();
                     }
                 }
                 else

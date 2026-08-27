@@ -13,13 +13,13 @@ public class ShopManager : MonoBehaviour
 
     public void AddShelf(Shelf shelf)
     {
-        if (shelves[shelf.GetShelfId()] != null)
+        if (shelves[shelf.GetId()] != null)
         {
-            Debug.LogError("Shelf with ID " + shelf.GetShelfId() + " already exists.");
+            Debug.LogError("Shelf with ID " + shelf.GetId() + " already exists.");
             return;
         }
 
-        shelves[shelf.GetShelfId()] = shelf;
+        shelves[shelf.GetId()] = shelf;
     }
 
     public int GetNextAvailableShelfId()
